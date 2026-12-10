@@ -80,3 +80,55 @@ Exploratory testing of https://www.saucedemo.com under the `problem_user` accoun
 **Severity:** Critical · **Priority:** High
 
 ![Empty cart](screenshots/swag-3_empty_cart.png)
+
+---
+
+# Bug Reports — McDonald's iOS app (real-world mobile testing)
+
+**Environment (both bugs):** iPhone 16 Pro, iOS 27.2.1, McDonald's app 3.55.1
+
+| ID | Summary | Severity | Priority |
+| --- | --- | --- | --- |
+| BG-004 | Email and Password fields are cleared on Sign in page after temporary loss of internet connection | Minor | Medium |
+| BG-005 | App blocks all features on launch when Location permission is denied | Major | Medium |
+
+## BG-004 — Email and Password fields are cleared on Sign in page after temporary loss of internet connection
+
+**Preconditions:** User is not logged in; user has a registered account; Location permission is allowed
+
+**Steps to reproduce**
+1. Open McDonald's app
+2. Tap "Більше" in the bottom menu bar
+3. Tap "Мій профіль"
+4. Tap "Увійти"
+5. Tap "Увійти" on the registration page
+6. Enter a valid email and password
+7. Turn on Airplane mode
+8. Tap "Увійти"
+9. Turn off Airplane mode
+10. Tap "Спробувати ще раз"
+
+**Expected result:** After tapping "Спробувати ще раз", the Email and Password fields still contain the entered values
+
+**Actual result:** The Email and Password fields are empty; the user has to enter the data again
+
+**Severity:** Minor · **Priority:** Medium
+
+[Video](screenshots/bg-004_login_fields_cleared.mp4)
+
+## BG-005 — App blocks all features on launch when Location permission is denied; no option to choose city manually
+
+**Preconditions:** Location permission is set to "Never"
+
+**Steps to reproduce**
+1. Open McDonald's app
+
+**Expected result:** The app explains why location is needed and offers to continue without it: the user can select a city and restaurant manually
+
+**Actual result:** The app shows only a screen asking to enable location with a single "Увімкнути" button. There is no option to skip it or choose a city manually; the rest of the app is not accessible
+
+**Note:** May be intended behavior; reported as a usability issue: users who deny location cannot use the app at all
+
+**Severity:** Major · **Priority:** Medium
+
+[Video](screenshots/bg-005_location_required.mp4)
