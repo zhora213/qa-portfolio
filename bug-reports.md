@@ -132,3 +132,28 @@ Exploratory testing of https://www.saucedemo.com under the `problem_user` accoun
 **Severity:** Major · **Priority:** Medium
 
 [Video](screenshots/bg-005_location_required.mp4)
+
+---
+
+# Accessibility — Swag Labs (saucedemo.com)
+
+## BG-006 — No visible focus indicator on Login button when navigating with keyboard (Tab)
+
+**Environment:** MacBook Air M3 (2024), macOS 27.2.1, Brave 1.100.58
+
+**Preconditions:** User is not logged in
+
+**Steps to reproduce**
+1. Open https://www.saucedemo.com
+2. Press Tab 4 times (focus moves: link → Username → Password → Login button)
+3. Press Enter
+
+**Expected result:** The Login button shows a visible focus indicator (e.g., an outline) — WCAG 2.4.7 Focus Visible
+
+**Actual result:** The Login button looks the same as without focus. Pressing Enter submits the form, which confirms the focus is on the button.
+
+**Note:** Reproducible in Brave and Safari. Lighthouse Accessibility score for this page is 100 — the issue was found by manual keyboard testing.
+
+**Severity:** Minor · **Priority:** Low
+
+![No focus on Login button](screenshots/bg-006_no_focus_login.png)
